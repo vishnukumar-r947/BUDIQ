@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  /* Core Brand Palette */
+  --brand-ice-silver: #dde3e8;
+  --brand-aubergine: #3a0f34;
+  --brand-marigold: #eaaa00;
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Semantic Tokens (Light Default, Overridden by [data-theme="dark"]) */
+  --bg-primary: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #edf0f4;
+  --bg-code: #141018;
+  --text-primary: #141018;
+  --text-secondary: #4a4554;
+  --text-muted: #655f70;
+  --border-subtle: rgba(58, 15, 52, 0.14);
+  --border-strong: rgba(58, 15, 52, 0.28);
+  --accent-primary: #3a0f34;
+  --accent-primary-hover: #4e1646;
+  --accent-primary-text: #ffffff;
+  --accent-gold: #b88200;
+  --accent-gold-bg: rgba(234, 170, 0, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(58, 15, 52, 0.14);
+  --shadow-card: 0 10px 30px -12px rgba(16, 13, 19, 0.12);
+
+  --scrollbar-track: #edf0f4;
+  --scrollbar-thumb: #9a94a6;
+
+  color-scheme: light;
+  accent-color: #3a0f34;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #100d13;
+  --bg-surface: #19141d;
+  --bg-elevated: #231c29;
+  --bg-code: #0b090e;
+  --text-primary: #dde3e8;
+  --text-secondary: #b5bcc4;
+  --text-muted: #8f96a0;
+  --border-subtle: rgba(221, 227, 232, 0.12);
+  --border-strong: rgba(221, 227, 232, 0.24);
+  --accent-primary: #eaaa00;
+  --accent-primary-hover: #f5b91a;
+  --accent-primary-text: #100d13;
+  --accent-gold: #eaaa00;
+  --accent-gold-bg: rgba(234, 170, 0, 0.14);
+  --glass-bg: rgba(25, 20, 29, 0.76);
+  --glass-border: rgba(221, 227, 232, 0.14);
+  --shadow-card: 0 18px 42px -14px rgba(0, 0, 0, 0.65);
+
+  --scrollbar-track: #19141d;
+  --scrollbar-thumb: #4b4154;
+
+  color-scheme: dark;
+  accent-color: #eaaa00;
+}
+
+/* Text Size Accessibility Setting */
+[data-text-size="sm"] {
+  font-size: 14px;
+}
+[data-text-size="base"] {
+  font-size: 16px;
+}
+[data-text-size="lg"] {
+  font-size: 18px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Accessible focus indicators */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2.5px solid var(--brand-marigold);
+    outline-offset: 2px;
+  }
+
+  /* Keep native dialog backdrop accessible */
+  dialog::backdrop {
+    background: rgba(16, 13, 19, 0.72);
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* Visually hidden utility (keeps focusable skip links visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Reusable semantic utility surfaces */
+.budiq-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.budiq-glass {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.budiq-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+[data-reduced-motion="on"] * {
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* Forced colors (Windows High Contrast) */
+@media (forced-colors: active) {
+  .budiq-card,
+  .budiq-glass {
+    border: 1px solid CanvasText;
+  }
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
